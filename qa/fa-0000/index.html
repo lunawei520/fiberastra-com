@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>FiberAstra QA Sampling Gallery — FA-0000 to FA-0004 (25 Pages)</title>
+  <style>
+    :root {
+      --navy-1: #071a36; --navy-2: #0f3057; --brand: #019fe1;
+      --bg: #f1f5f9; --card: #ffffff; --border: #e2e8f0;
+      --text: #0f172a; --muted: #64748b; --ok: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    .qa-header {
+      position: sticky; top: 0; z-index: 50;
+      background: linear-gradient(120deg, var(--navy-1), var(--navy-2));
+      color: #fff; padding: 18px 24px; box-shadow: 0 6px 24px rgba(7,26,54,0.22);
+    }
+    .wrap { max-width: 1480px; margin: 0 auto; }
+    .top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+    .title-block h1 { margin: 0; font-size: 1.32rem; letter-spacing: -0.02em; }
+    .title-block h1 span { color: var(--brand); }
+    .title-block p { margin: 4px 0 0; font-size: 0.84rem; color: #cbd5e1; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge { padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); }
+    .badge.ok { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.5); color: #6ee7b7; }
+    .badge.brand { background: rgba(1,159,225,0.24); border-color: rgba(1,159,225,0.6); color: #7dd3fc; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      border: 1px solid rgba(255,255,255,0.24); background: rgba(255,255,255,0.08);
+      color: #e2e8f0; padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .pill.active, .pill:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .search-box {
+      padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12); color: #fff; min-width: 260px; font-size: 0.85rem; outline: none;
+    }
+    .search-box::placeholder { color: #94a3b8; }
+    .main { padding: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .qa-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .qa-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(7,26,54,0.1); border-color: var(--brand); }
+    .thumb-wrap {
+      position: relative; aspect-ratio: 1/1; background: #fff; padding: 14px;
+      display: flex; align-items: center; justify-content: center; cursor: zoom-in; border-bottom: 1px solid #f1f5f9;
+    }
+    .thumb-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .idx-badge {
+      position: absolute; top: 8px; left: 8px; background: var(--navy-1); color: #fff;
+      font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+    }
+    .series-tag {
+      position: absolute; top: 8px; right: 8px; background: var(--brand); color: #fff;
+      font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+    }
+    .card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .sku { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; font-weight: 700; color: var(--navy-2); }
+    .status-ok { font-size: 0.7rem; font-weight: 700; color: #059669; background: #d1fae5; padding: 2px 6px; border-radius: 5px; }
+    .card-body h3 { margin: 0; font-size: 0.86rem; line-height: 1.35; color: var(--text); }
+    .spec-line { font-size: 0.76rem; color: var(--muted); }
+    .src-tag { font-size: 0.72rem; color: #0369a1; background: #e0f2fe; padding: 3px 7px; border-radius: 6px; width: fit-content; margin-top: auto; }
+    .card-actions { display: flex; justify-content: space-between; border-top: 1px solid #f1f5f9; padding-top: 8px; margin-top: 4px; font-size: 0.78rem; font-weight: 700; }
+    .card-actions a { color: var(--brand); text-decoration: none; }
+    .card-actions a:hover { text-decoration: underline; }
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 200; background: rgba(5,16,32,0.88);
+      align-items: center; justify-content: center; flex-direction: column; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 78vh; background: #fff; border-radius: 14px; padding: 16px; }
+    .lightbox p { color: #fff; margin: 14px 0 0; font-weight: 600; font-size: 0.95rem; text-align: center; }
+    @media (max-width: 1200px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="qa-header">
+    <div class="wrap">
+      <div class="top-row">
+        <div class="title-block">
+          <h1><span>FiberAstra</span> Visual QA Sampling Gallery &mdash; FA-0000 to FA-0004</h1>
+          <p>5 Encoded Vendors &times; 5 Sampled Product Pages (25 Total) &middot; Live on fiberastra.com &middot; Audited 2026-12-19</p>
+        </div>
+        <div class="badges">
+          <span class="badge brand">60 Total SKUs Published</span>
+          <span class="badge ok">25 / 25 Sampled HTTP 200</span>
+          <span class="badge ok">0 Third-Party Leaks</span>
+          <span class="badge">#019fe1 FiberAstra Rebranded</span>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="pills" id="series-pills">
+          <button class="pill active" data-s="">All (25)</button>
+          <button class="pill" data-s="FA-0000">FA-0000 (5)</button>
+          <button class="pill" data-s="FA-0001">FA-0001 (5)</button>
+          <button class="pill" data-s="FA-0002">FA-0002 (5)</button>
+          <button class="pill" data-s="FA-0003">FA-0003 (5)</button>
+          <button class="pill" data-s="FA-0004">FA-0004 (5)</button>
+        </div>
+        <input type="search" id="qa-search" class="search-box" placeholder="Filter by SKU, speed, form factor...">
+      </div>
+    </div>
+  </header>
+  <main class="main">
+    <div class="wrap">
+      <div class="grid" id="qa-grid">
+        
+    <article class="qa-card" data-series="FA-0000" data-search="fa-0000 fa-0000-01 1.6t osfp-xd 2xdr4 pam4 optical transceiver (500m smf) optical transceivers 1.6t drive-1 (optical library)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/16t_osfp_xd.webp', 'FA-0000-01 — 1.6T OSFP-XD 2xDR4 PAM4 Optical Transceiver (500m SMF)')">
+        <span class="idx-badge">#01</span>
+        <span class="series-tag">FA-0000</span>
+        <img src="https://www.fiberastra.com/assets/products/16t_osfp_xd.webp" alt="1.6T OSFP-XD 2xDR4 PAM4 Optical Transceiver (500m SMF)" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0000-01</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>1.6T OSFP-XD 2xDR4 PAM4 Optical Transceiver (500m SMF)</h3>
+        <div class="spec-line">OSFP-XD &middot; 1.6T &middot; 500m</div>
+        <div class="src-tag">Image: Drive-1 (Optical Library)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0000-01-1600g-osfp-xd-2xdr4-transceiver/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/16t_osfp_xd.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0000" data-search="fa-0000 fa-0000-03 400gbase-dr4 qsfp-dd pam4 optical transceiver (500m smf) optical transceivers 400g drive-1 (optical library, fiberastra rebranded)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/400g_qdd_dr4.webp', 'FA-0000-03 — 400GBASE-DR4 QSFP-DD PAM4 Optical Transceiver (500m SMF)')">
+        <span class="idx-badge">#02</span>
+        <span class="series-tag">FA-0000</span>
+        <img src="https://www.fiberastra.com/assets/products/400g_qdd_dr4.webp" alt="400GBASE-DR4 QSFP-DD PAM4 Optical Transceiver (500m SMF)" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0000-03</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>400GBASE-DR4 QSFP-DD PAM4 Optical Transceiver (500m SMF)</h3>
+        <div class="spec-line">QSFP-DD &middot; 400G &middot; 500m</div>
+        <div class="src-tag">Image: Drive-1 (Optical Library, FiberAstra Rebranded)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0000-03-400g-qsfp-dd-dr4-500m-transceiver/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/400g_qdd_dr4.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0000" data-search="fa-0000 fa-0000-06 10gbase-lr sfp+ 1310nm optical transceiver (10km smf) optical transceivers 10g drive-1 (optical library, fiberastra rebranded)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/10g_sfpp_lr.webp', 'FA-0000-06 — 10GBASE-LR SFP+ 1310nm Optical Transceiver (10km SMF)')">
+        <span class="idx-badge">#03</span>
+        <span class="series-tag">FA-0000</span>
+        <img src="https://www.fiberastra.com/assets/products/10g_sfpp_lr.webp" alt="10GBASE-LR SFP+ 1310nm Optical Transceiver (10km SMF)" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0000-06</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>10GBASE-LR SFP+ 1310nm Optical Transceiver (10km SMF)</h3>
+        <div class="spec-line">SFP+ &middot; 10G &middot; 10km</div>
+        <div class="src-tag">Image: Drive-1 (Optical Library, FiberAstra Rebranded)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0000-06-10g-sfp-plus-lr-10km-transceiver/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/10g_sfpp_lr.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0000" data-search="fa-0000 fa-0000-08 400g qsfp-dd active electrical cable (aec) retimed copper dac, aoc, acc &amp; aec cables 400g drive-1 (optical library)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/400g_aec.webp', 'FA-0000-08 — 400G QSFP-DD Active Electrical Cable (AEC) Retimed Copper')">
+        <span class="idx-badge">#04</span>
+        <span class="series-tag">FA-0000</span>
+        <img src="https://www.fiberastra.com/assets/products/400g_aec.webp" alt="400G QSFP-DD Active Electrical Cable (AEC) Retimed Copper" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0000-08</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>400G QSFP-DD Active Electrical Cable (AEC) Retimed Copper</h3>
+        <div class="spec-line">QSFP-DD &middot; 400G &middot; 3m / 5m / 7m</div>
+        <div class="src-tag">Image: Drive-1 (Optical Library)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0000-08-400g-qsfp-dd-aec-active-cable/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/400g_aec.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0000" data-search="fa-0000 fa-0000-11 1u 19-inch high-density sliding fiber patch panel enclosure cages, connectors &amp; enclosures passive drive-2 (enclosure library)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/enclosure_1u.webp', 'FA-0000-11 — 1U 19-Inch High-Density Sliding Fiber Patch Panel Enclosure')">
+        <span class="idx-badge">#05</span>
+        <span class="series-tag">FA-0000</span>
+        <img src="https://www.fiberastra.com/assets/products/enclosure_1u.webp" alt="1U 19-Inch High-Density Sliding Fiber Patch Panel Enclosure" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0000-11</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>1U 19-Inch High-Density Sliding Fiber Patch Panel Enclosure</h3>
+        <div class="spec-line">1U 19-inch Rack &middot; Passive &middot; Rack-Mount 1U</div>
+        <div class="src-tag">Image: Drive-2 (Enclosure Library)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0000-11-1u-high-density-fiber-patch-enclosure/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/enclosure_1u.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0001" data-search="fa-0001 fa-0001-01 800g osfp 2xfr4 cwdm4 optical transceiver (2km smf) optical transceivers 800g drive-1 (optical library, fiberastra rebranded)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/800g_osfp_fr4.webp', 'FA-0001-01 — 800G OSFP 2xFR4 CWDM4 Optical Transceiver (2km SMF)')">
+        <span class="idx-badge">#06</span>
+        <span class="series-tag">FA-0001</span>
+        <img src="https://www.fiberastra.com/assets/products/800g_osfp_fr4.webp" alt="800G OSFP 2xFR4 CWDM4 Optical Transceiver (2km SMF)" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0001-01</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>800G OSFP 2xFR4 CWDM4 Optical Transceiver (2km SMF)</h3>
+        <div class="spec-line">OSFP &middot; 800G &middot; 2km</div>
+        <div class="src-tag">Image: Drive-1 (Optical Library, FiberAstra Rebranded)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0001-01-800g-osfp-2xfr4-2km-transceiver/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/800g_osfp_fr4.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0001" data-search="fa-0001 fa-0001-03 400gbase-lr4-6/10 qsfp-dd optical transceiver (10km smf) optical transceivers 400g drive-1 (optical library, fiberastra rebranded)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/400g_qdd_lr4.webp', 'FA-0001-03 — 400GBASE-LR4-6/10 QSFP-DD Optical Transceiver (10km SMF)')">
+        <span class="idx-badge">#07</span>
+        <span class="series-tag">FA-0001</span>
+        <img src="https://www.fiberastra.com/assets/products/400g_qdd_lr4.webp" alt="400GBASE-LR4-6/10 QSFP-DD Optical Transceiver (10km SMF)" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0001-03</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>400GBASE-LR4-6/10 QSFP-DD Optical Transceiver (10km SMF)</h3>
+        <div class="spec-line">QSFP-DD &middot; 400G &middot; 10km</div>
+        <div class="src-tag">Image: Drive-1 (Optical Library, FiberAstra Rebranded)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0001-03-400g-qsfp-dd-lr4-10km-transceiver/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/400g_qdd_lr4.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0001" data-search="fa-0001 fa-0001-06 25gbase-lr sfp28 1310nm optical transceiver (10km smf) optical transceivers 25g drive-1 (optical library, fiberastra rebranded)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/25g_sfp28_lr.webp', 'FA-0001-06 — 25GBASE-LR SFP28 1310nm Optical Transceiver (10km SMF)')">
+        <span class="idx-badge">#08</span>
+        <span class="series-tag">FA-0001</span>
+        <img src="https://www.fiberastra.com/assets/products/25g_sfp28_lr.webp" alt="25GBASE-LR SFP28 1310nm Optical Transceiver (10km SMF)" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0001-06</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>25GBASE-LR SFP28 1310nm Optical Transceiver (10km SMF)</h3>
+        <div class="spec-line">SFP28 &middot; 25G &middot; 10km</div>
+        <div class="src-tag">Image: Drive-1 (Optical Library, FiberAstra Rebranded)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0001-06-25g-sfp28-lr-10km-transceiver/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/25g_sfp28_lr.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0001" data-search="fa-0001 fa-0001-08 osfp 1x1 press-fit through-hole emi shielded cage assembly cages, connectors &amp; enclosures 800g/1.6t drive-3 (cage &amp; connector library)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/cage_osfp.webp', 'FA-0001-08 — OSFP 1x1 Press-Fit Through-Hole EMI Shielded Cage Assembly')">
+        <span class="idx-badge">#09</span>
+        <span class="series-tag">FA-0001</span>
+        <img src="https://www.fiberastra.com/assets/products/cage_osfp.webp" alt="OSFP 1x1 Press-Fit Through-Hole EMI Shielded Cage Assembly" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0001-08</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>OSFP 1x1 Press-Fit Through-Hole EMI Shielded Cage Assembly</h3>
+        <div class="spec-line">OSFP Cage &middot; 800G/1.6T &middot; 112G/224G PAM4 Ready</div>
+        <div class="src-tag">Image: Drive-3 (Cage &amp; Connector Library)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0001-08-osfp-1x1-press-fit-cage-assembly/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/cage_osfp.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0001" data-search="fa-0001 fa-0001-11 100g qsfp28 to 4x25g sfp28 passive breakout dac cable dac, aoc, acc &amp; aec cables 100g drive-1 (optical library, fiberastra rebranded)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/100g_dac.webp', 'FA-0001-11 — 100G QSFP28 to 4x25G SFP28 Passive Breakout DAC Cable')">
+        <span class="idx-badge">#10</span>
+        <span class="series-tag">FA-0001</span>
+        <img src="https://www.fiberastra.com/assets/products/100g_dac.webp" alt="100G QSFP28 to 4x25G SFP28 Passive Breakout DAC Cable" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0001-11</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>100G QSFP28 to 4x25G SFP28 Passive Breakout DAC Cable</h3>
+        <div class="spec-line">QSFP28 to 4xSFP28 &middot; 100G &middot; 1m / 2m / 3m</div>
+        <div class="src-tag">Image: Drive-1 (Optical Library, FiberAstra Rebranded)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0001-11-100g-qsfp28-to-4x25g-sfp28-dac/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/100g_dac.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0002" data-search="fa-0002 fa-0002-01 800g qsfp-dd 2xdr4 pam4 optical transceiver (500m smf) optical transceivers 800g drive-1 (optical library, fiberastra rebranded)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/800g_qdd_2dr4.webp', 'FA-0002-01 — 800G QSFP-DD 2xDR4 PAM4 Optical Transceiver (500m SMF)')">
+        <span class="idx-badge">#11</span>
+        <span class="series-tag">FA-0002</span>
+        <img src="https://www.fiberastra.com/assets/products/800g_qdd_2dr4.webp" alt="800G QSFP-DD 2xDR4 PAM4 Optical Transceiver (500m SMF)" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0002-01</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>800G QSFP-DD 2xDR4 PAM4 Optical Transceiver (500m SMF)</h3>
+        <div class="spec-line">QSFP-DD &middot; 800G &middot; 500m</div>
+        <div class="src-tag">Image: Drive-1 (Optical Library, FiberAstra Rebranded)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0002-01-800g-qsfp-dd-2xdr4-transceiver/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/800g_qdd_2dr4.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0002" data-search="fa-0002 fa-0002-03 800g osfp to osfp active electrical cable (aec) for ai clusters dac, aoc, acc &amp; aec cables 800g drive-1 (optical library)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/800g_aec.webp', 'FA-0002-03 — 800G OSFP to OSFP Active Electrical Cable (AEC) for AI Clusters')">
+        <span class="idx-badge">#12</span>
+        <span class="series-tag">FA-0002</span>
+        <img src="https://www.fiberastra.com/assets/products/800g_aec.webp" alt="800G OSFP to OSFP Active Electrical Cable (AEC) for AI Clusters" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0002-03</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>800G OSFP to OSFP Active Electrical Cable (AEC) for AI Clusters</h3>
+        <div class="spec-line">OSFP &middot; 800G &middot; 2m / 3m / 5m / 7m</div>
+        <div class="src-tag">Image: Drive-1 (Optical Library)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0002-03-800g-osfp-aec-active-electrical-cable/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/800g_aec.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0002" data-search="fa-0002 fa-0002-06 10gbase-cu sfp+ passive direct attach copper (dac) cable dac, aoc, acc &amp; aec cables 10g drive-1 (optical library, fiberastra rebranded)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/10g_dac.webp', 'FA-0002-06 — 10GBASE-CU SFP+ Passive Direct Attach Copper (DAC) Cable')">
+        <span class="idx-badge">#13</span>
+        <span class="series-tag">FA-0002</span>
+        <img src="https://www.fiberastra.com/assets/products/10g_dac.webp" alt="10GBASE-CU SFP+ Passive Direct Attach Copper (DAC) Cable" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0002-06</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>10GBASE-CU SFP+ Passive Direct Attach Copper (DAC) Cable</h3>
+        <div class="spec-line">SFP+ &middot; 10G &middot; 0.5m–7m</div>
+        <div class="src-tag">Image: Drive-1 (Optical Library, FiberAstra Rebranded)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0002-06-10g-sfp-plus-passive-dac-cable/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/10g_dac.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0002" data-search="fa-0002 fa-0002-08 industrial 4-port gigabit poe++ to sfp fiber media converter switches &amp; media converters 10g/1g drive-2 (industrial library, fiberastra rebranded)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/media_conv.webp', 'FA-0002-08 — Industrial 4-Port Gigabit PoE++ to SFP Fiber Media Converter')">
+        <span class="idx-badge">#14</span>
+        <span class="series-tag">FA-0002</span>
+        <img src="https://www.fiberastra.com/assets/products/media_conv.webp" alt="Industrial 4-Port Gigabit PoE++ to SFP Fiber Media Converter" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0002-08</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>Industrial 4-Port Gigabit PoE++ to SFP Fiber Media Converter</h3>
+        <div class="spec-line">DIN-Rail Industrial &middot; 10G/1G &middot; Up to 80km via SFP</div>
+        <div class="src-tag">Image: Drive-2 (Industrial Library, FiberAstra Rebranded)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0002-08-industrial-poe-fiber-media-converter/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/media_conv.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0002" data-search="fa-0002 fa-0002-11 18-channel 1270–1610nm cwdm mux/demux with monitor port (1u) wdm &amp; optical transport passive drive-2 (wdm library, fiberastra rebranded)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/cwdm_mux.webp', 'FA-0002-11 — 18-Channel 1270–1610nm CWDM Mux/Demux with Monitor Port (1U)')">
+        <span class="idx-badge">#15</span>
+        <span class="series-tag">FA-0002</span>
+        <img src="https://www.fiberastra.com/assets/products/cwdm_mux.webp" alt="18-Channel 1270–1610nm CWDM Mux/Demux with Monitor Port (1U)" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0002-11</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>18-Channel 1270–1610nm CWDM Mux/Demux with Monitor Port (1U)</h3>
+        <div class="spec-line">1U 19-inch Rack &middot; Passive &middot; Passive Optical</div>
+        <div class="src-tag">Image: Drive-2 (WDM Library, FiberAstra Rebranded)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0002-11-18ch-cwdm-mux-demux-1u-chassis/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/cwdm_mux.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0003" data-search="fa-0003 fa-0003-01 12-fiber mtp/mpo to 6x lc duplex om4 breakout harness cable fiber patch cords &amp; mpo/mtp passive drive-2 (structured cabling library)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/mtp_breakout.webp', 'FA-0003-01 — 12-Fiber MTP/MPO to 6x LC Duplex OM4 Breakout Harness Cable')">
+        <span class="idx-badge">#16</span>
+        <span class="series-tag">FA-0003</span>
+        <img src="https://www.fiberastra.com/assets/products/mtp_breakout.webp" alt="12-Fiber MTP/MPO to 6x LC Duplex OM4 Breakout Harness Cable" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0003-01</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>12-Fiber MTP/MPO to 6x LC Duplex OM4 Breakout Harness Cable</h3>
+        <div class="spec-line">MTP/MPO Breakout &middot; Passive &middot; 1m–30m Custom</div>
+        <div class="src-tag">Image: Drive-2 (Structured Cabling Library)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0003-01-mtp-12-to-6x-lc-duplex-om4-breakout/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/mtp_breakout.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0003" data-search="fa-0003 fa-0003-03 lc to lc upc duplex om4 50/125µm multimode fiber patch cord fiber patch cords &amp; mpo/mtp passive drive-2 (structured cabling library)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/patch_om4.webp', 'FA-0003-03 — LC to LC UPC Duplex OM4 50/125µm Multimode Fiber Patch Cord')">
+        <span class="idx-badge">#17</span>
+        <span class="series-tag">FA-0003</span>
+        <img src="https://www.fiberastra.com/assets/products/patch_om4.webp" alt="LC to LC UPC Duplex OM4 50/125µm Multimode Fiber Patch Cord" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0003-03</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>LC to LC UPC Duplex OM4 50/125µm Multimode Fiber Patch Cord</h3>
+        <div class="spec-line">LC-LC Duplex &middot; Passive &middot; 1m–50m Custom</div>
+        <div class="src-tag">Image: Drive-2 (Structured Cabling Library)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0003-03-lc-lc-om4-multimode-patch-cord/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/patch_om4.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0003" data-search="fa-0003 fa-0003-06 c-band gain-flattened edfa optical amplifier (+20dbm, 1u) wdm &amp; optical transport dwdm active drive-2 (wdm library, fiberastra rebranded)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/edfa_amp.webp', 'FA-0003-06 — C-Band Gain-Flattened EDFA Optical Amplifier (+20dBm, 1U)')">
+        <span class="idx-badge">#18</span>
+        <span class="series-tag">FA-0003</span>
+        <img src="https://www.fiberastra.com/assets/products/edfa_amp.webp" alt="C-Band Gain-Flattened EDFA Optical Amplifier (+20dBm, 1U)" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0003-06</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>C-Band Gain-Flattened EDFA Optical Amplifier (+20dBm, 1U)</h3>
+        <div class="spec-line">1U 19-inch Rack &middot; DWDM Active &middot; Up to +20dBm Output</div>
+        <div class="src-tag">Image: Drive-2 (WDM Library, FiberAstra Rebranded)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0003-06-c-band-edfa-optical-amplifier-1u/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/edfa_amp.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0003" data-search="fa-0003 fa-0003-08 400g cfp2-dco c-band tunable coherent optical transceiver (zr+) optical transceivers 400g coherent drive-1 (optical library, fiberastra rebranded)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/cfp2_dco.webp', 'FA-0003-08 — 400G CFP2-DCO C-Band Tunable Coherent Optical Transceiver (ZR+)')">
+        <span class="idx-badge">#19</span>
+        <span class="series-tag">FA-0003</span>
+        <img src="https://www.fiberastra.com/assets/products/cfp2_dco.webp" alt="400G CFP2-DCO C-Band Tunable Coherent Optical Transceiver (ZR+)" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0003-08</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>400G CFP2-DCO C-Band Tunable Coherent Optical Transceiver (ZR+)</h3>
+        <div class="spec-line">CFP2-DCO &middot; 400G Coherent &middot; 120km–1000km+ (Amplified)</div>
+        <div class="src-tag">Image: Drive-1 (Optical Library, FiberAstra Rebranded)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0003-08-400g-cfp2-dco-coherent-transceiver/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/cfp2_dco.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0003" data-search="fa-0003 fa-0003-11 24-fiber mtp/mpo high-density om4 backbone trunk cable fiber patch cords &amp; mpo/mtp passive drive-2 (structured cabling library)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/mtp_trunk.webp', 'FA-0003-11 — 24-Fiber MTP/MPO High-Density OM4 Backbone Trunk Cable')">
+        <span class="idx-badge">#20</span>
+        <span class="series-tag">FA-0003</span>
+        <img src="https://www.fiberastra.com/assets/products/mtp_trunk.webp" alt="24-Fiber MTP/MPO High-Density OM4 Backbone Trunk Cable" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0003-11</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>24-Fiber MTP/MPO High-Density OM4 Backbone Trunk Cable</h3>
+        <div class="spec-line">MTP/MPO-24 &middot; Passive &middot; 1m–100m Custom</div>
+        <div class="src-tag">Image: Drive-2 (Structured Cabling Library)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0003-11-24-fiber-mtp-mpo-om4-trunk-cable/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/mtp_trunk.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0004" data-search="fa-0004 fa-0004-01 1.6t osfp-xd dr8 200g/lane optical transceiver (500m smf) optical transceivers 1.6t drive-1 (optical library)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/16t_osfp_xd.webp', 'FA-0004-01 — 1.6T OSFP-XD DR8 200G/Lane Optical Transceiver (500m SMF)')">
+        <span class="idx-badge">#21</span>
+        <span class="series-tag">FA-0004</span>
+        <img src="https://www.fiberastra.com/assets/products/16t_osfp_xd.webp" alt="1.6T OSFP-XD DR8 200G/Lane Optical Transceiver (500m SMF)" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0004-01</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>1.6T OSFP-XD DR8 200G/Lane Optical Transceiver (500m SMF)</h3>
+        <div class="spec-line">OSFP-XD &middot; 1.6T &middot; 500m</div>
+        <div class="src-tag">Image: Drive-1 (Optical Library)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0004-01-1600g-osfp-xd-dr8-ai-transceiver/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/16t_osfp_xd.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0004" data-search="fa-0004 fa-0004-03 800g osfp twin-port infiniband ndr / ethernet 2xdr4 transceiver optical transceivers 800g drive-1 (optical library, fiberastra rebranded)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/800g_osfp_2dr4.webp', 'FA-0004-03 — 800G OSFP Twin-Port InfiniBand NDR / Ethernet 2xDR4 Transceiver')">
+        <span class="idx-badge">#22</span>
+        <span class="series-tag">FA-0004</span>
+        <img src="https://www.fiberastra.com/assets/products/800g_osfp_2dr4.webp" alt="800G OSFP Twin-Port InfiniBand NDR / Ethernet 2xDR4 Transceiver" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0004-03</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>800G OSFP Twin-Port InfiniBand NDR / Ethernet 2xDR4 Transceiver</h3>
+        <div class="spec-line">OSFP &middot; 800G &middot; 500m</div>
+        <div class="src-tag">Image: Drive-1 (Optical Library, FiberAstra Rebranded)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0004-03-800g-osfp-infiniband-2xdr4-transceiver/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/800g_osfp_2dr4.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0004" data-search="fa-0004 fa-0004-06 800g osfp to 800g osfp high-density ai active optical cable dac, aoc, acc &amp; aec cables 800g drive-1 (optical library, fiberastra rebranded)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/800g_aoc.webp', 'FA-0004-06 — 800G OSFP to 800G OSFP High-Density AI Active Optical Cable')">
+        <span class="idx-badge">#23</span>
+        <span class="series-tag">FA-0004</span>
+        <img src="https://www.fiberastra.com/assets/products/800g_aoc.webp" alt="800G OSFP to 800G OSFP High-Density AI Active Optical Cable" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0004-06</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>800G OSFP to 800G OSFP High-Density AI Active Optical Cable</h3>
+        <div class="spec-line">OSFP &middot; 800G &middot; 3m–50m</div>
+        <div class="src-tag">Image: Drive-1 (Optical Library, FiberAstra Rebranded)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0004-06-800g-osfp-to-2x400g-aoc-breakout/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/800g_aoc.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0004" data-search="fa-0004 fa-0004-08 400g qsfp-dd active electrical cable (aec) for rack interconnects dac, aoc, acc &amp; aec cables 400g drive-1 (optical library)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/400g_aec.webp', 'FA-0004-08 — 400G QSFP-DD Active Electrical Cable (AEC) for Rack Interconnects')">
+        <span class="idx-badge">#24</span>
+        <span class="series-tag">FA-0004</span>
+        <img src="https://www.fiberastra.com/assets/products/400g_aec.webp" alt="400G QSFP-DD Active Electrical Cable (AEC) for Rack Interconnects" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0004-08</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>400G QSFP-DD Active Electrical Cable (AEC) for Rack Interconnects</h3>
+        <div class="spec-line">QSFP-DD &middot; 400G &middot; 2m / 3m / 5m / 7m</div>
+        <div class="src-tag">Image: Drive-1 (Optical Library)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0004-08-400g-qsfp-dd-aec-copper-cable/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/400g_aec.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+    <article class="qa-card" data-series="FA-0004" data-search="fa-0004 fa-0004-11 mtp/mpo-12 to 6x lc duplex om4 ultra-low-loss fanout cable fiber patch cords &amp; mpo/mtp passive drive-2 (structured cabling library)">
+      <div class="thumb-wrap" onclick="openLightbox('https://www.fiberastra.com/assets/products/mtp_breakout.webp', 'FA-0004-11 — MTP/MPO-12 to 6x LC Duplex OM4 Ultra-Low-Loss Fanout Cable')">
+        <span class="idx-badge">#25</span>
+        <span class="series-tag">FA-0004</span>
+        <img src="https://www.fiberastra.com/assets/products/mtp_breakout.webp" alt="MTP/MPO-12 to 6x LC Duplex OM4 Ultra-Low-Loss Fanout Cable" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="sku">FA-0004-11</span>
+          <span class="status-ok">HTTP 200</span>
+        </div>
+        <h3>MTP/MPO-12 to 6x LC Duplex OM4 Ultra-Low-Loss Fanout Cable</h3>
+        <div class="spec-line">MTP/MPO Breakout &middot; Passive &middot; 1m–30m Custom</div>
+        <div class="src-tag">Image: Drive-2 (Structured Cabling Library)</div>
+        <div class="card-actions">
+          <a href="https://www.fiberastra.com/products/fa-0004-11-mtp-mpo-to-lc-om4-breakout-cable/" target="_blank" rel="noopener">Live Page &nearr;</a>
+          <a href="https://www.fiberastra.com/assets/products/mtp_breakout.webp" target="_blank" rel="noopener">Full Image &nearr;</a>
+        </div>
+      </div>
+    </article>
+      </div>
+    </div>
+  </main>
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lb-img" src="" alt="">
+    <p id="lb-cap"></p>
+  </div>
+  <script>
+    let activeSeries = '';
+    const cards = Array.from(document.querySelectorAll('.qa-card'));
+    const search = document.getElementById('qa-search');
+    function filterCards(){
+      const q = search.value.trim().toLowerCase();
+      cards.forEach(c => {
+        const okS = !activeSeries || c.dataset.series === activeSeries;
+        const okQ = !q || c.dataset.search.includes(q);
+        c.style.display = (okS && okQ) ? '' : 'none';
+      });
+    }
+    document.querySelectorAll('.pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeSeries = btn.dataset.s;
+        filterCards();
+      });
+    });
+    search.addEventListener('input', filterCards);
+    function openLightbox(src, cap){
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-cap').textContent = cap;
+      document.getElementById('lightbox').classList.add('open');
+    }
+  </script>
+</body>
+</html>
